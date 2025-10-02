@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Product Form</title></head>
+<body th:with="isNew=${item.id} == null">
+<h2 th:text="${isNew} ? 'Thêm sản phẩm' : 'Sửa sản phẩm'">Form</h2>
+
+<form th:action="${isNew} ? @{/admin/product} : @{/admin/product/update/{id}(id=${item.id})}"
+      th:object="${item}" method="post">
+
+  <div>
+    <label>Name</label>
+    <input type="text" th:field="*{name}">
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name err</div>
+  </div>
+
+  <div>
+    <label>Price</label>
+    <input type="number" step="0.01" th:field="*{price}">
+    <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price err</div>
+  </div>
+
+  <div>
+    <label>Category</label>
+    <!-- Bind theo id để tránh cần Converter -->
+    <select th:field="*{category.id}" required>
+      <option value="" disabled selected>-- chọn --</option>
+      <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+    </select>
+    <div th:if="${#fields.hasErrors('category')}" th:errors="*{category}">Category err</div>
+  </div>
+
+  <button type="submit" th:text="${isNew} ? 'Save' : 'Update'">Save</button>
+</form>
+
+<p><a th:href="@{/admin/product}">← Danh sách</a></p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Product</title></head>
+<body>
+<h2>Quản lý Product</h2>
+<p><a th:href="@{/admin/product/new}">+ Thêm sản phẩm</a></p>
+
+<table border="1" cellpadding="4" cellspacing="0">
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Category</th><th>Actions</th></tr>
+  <tr th:each="p : ${items}">
+    <td th:text="${p.id}"></td>
+    <td th:text="${p.name}"></td>
+    <td th:text="${p.price}"></td>
+    <td th:text="${p.category != null ? p.category.name : ''}"></td>
+    <td>
+      <a th:href="@{|/admin/product/edit/${p.id}|}">Edit</a>
+      <a th:href="@{|/admin/product/delete/${p.id}|}" onclick="return confirm('Xoá?')">Delete</a>
+    </td>
+  </tr>
+</table>
+
+<a th:href="@{/admin/home}">← Admin Home</a>
+</body>
+</html>

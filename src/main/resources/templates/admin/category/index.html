@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Category</title></head>
+<body>
+<h2>Quản lý Category</h2>
+
+<form th:action="@{/admin/category}" th:object="${item}" method="post">
+  <input type="text" th:field="*{name}" placeholder="Tên category">
+  <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name error</div>
+  <button type="submit">Save</button>
+</form>
+
+<table border="1" cellpadding="4" cellspacing="0">
+  <tr><th>ID</th><th>Name</th><th>Actions</th></tr>
+  <tr th:each="c : ${items}">
+    <td th:text="${c.id}"></td>
+    <td th:text="${c.name}"></td>
+    <td>
+      <a th:href="@{|/admin/category/edit/${c.id}|}">Edit</a>
+      <a th:href="@{|/admin/category/delete/${c.id}|}" onclick="return confirm('Xoá?')">Delete</a>
+    </td>
+  </tr>
+</table>
+
+<a th:href="@{/admin/home}">← Admin Home</a>
+</body>
+</html>
